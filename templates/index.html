@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Скорринг резюме AI</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; background: #f8f8fc; }
+        form { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 0 10px #eee; }
+        label { font-weight: bold; }
+        input[type=url], textarea { width: 100%; padding: 8px; margin: 7px 0 15px; border: 1px solid #bbb; border-radius: 4px; }
+        button { padding: 10px 20px; border: none; background: #4176e0; color: #fff; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        .result { margin-top: 25px; background: #e8f6e6; padding: 18px; border-radius: 8px; border: 1px solid #b2d8b2; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>AI Скорринг резюме</h1>
+    <form method="post">
+        <label for="vacancy_url">Ссылка на описание вакансии:</label>
+        <input type="url" name="vacancy_url" id="vacancy_url" placeholder="https://..." required>
+        <label for="resume_url">Ссылка на резюме кандидата:</label>
+        <input type="url" name="resume_url" id="resume_url" placeholder="https://..." required>
+        <button type="submit">Провести скорринг</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h3>Результат скоринга:</h3>
+        {{ result }}
+    </div>
+    {% endif %}
+</body>
+</html>
